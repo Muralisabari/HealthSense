@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Real-Time Health Monitoring</title>
+    <meta http-equiv="refresh" content="3">
+    <style>
+        body { font-family: Arial; text-align: center; background: #f2f2f2; }
+        .card {
+            margin: 50px auto;
+            padding: 30px;
+            width: 400px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        h2 { color: #333; }
+        .critical { color: red; font-weight: bold; }
+        .normal { color: green; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Patient Live Health Data</h2>
+        <p>❤️ Heart Rate: {{ data.heart_rate }} bpm</p>
+        <p>🩸 BP (Systolic): {{ data.bp_systolic }} mmHg</p>
+        <p>🫁 Oxygen Level: {{ data.oxygen }} %</p>
+        <p>🌡 Temperature: {{ data.temperature }} °F</p>
+
+        <h2 class="{{ 'critical' if status.startswith('CRITICAL') else 'normal' }}">
+            Status: {{ status }}
+        </h2>
+    </div>
+</body>
+</html>
